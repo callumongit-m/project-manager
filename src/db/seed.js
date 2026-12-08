@@ -1,5 +1,6 @@
 // Loads demonstration data. Re-runnable: clears projects and the demo users first.
 // Usage: npm run db:seed        (prints the test credentials)
+// With --if-empty it only seeds a database that has no users, so it is safe to run on every deploy.
 const bcrypt = require('bcrypt');
 const pool = require('./pool');
 const config = require('../config');
@@ -38,6 +39,13 @@ const PROJECTS = [
 ];
 
 async function seed() {
+  if (process.argv.includes('--if-empty')) {
+    const [[{ total }]] = await pool.query('SELECT COUNT(*) AS total FROM users');
+    if (total > 0) {
+      console.log('Database already has data; not seeding.');
+      return pool.end();
+    }
+  }
   const hash = await bcrypt.hash(PASSWORD, config.bcryptCost);
   await pool.execute('DELETE FROM projects');
   await pool.query('DELETE FROM users WHERE username IN (?)', [USERS.map((u) => u.username)]);

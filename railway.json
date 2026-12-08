@@ -1,0 +1,10 @@
+{
+  "$schema": "https://railway.com/railway.schema.json",
+  "deploy": {
+    "preDeployCommand": [
+      "npm run db:init && npm run db:seed -- --if-empty"
+    ],
+    "startCommand": "npm start",
+    "healthcheckPath": "/"
+  }
+}
