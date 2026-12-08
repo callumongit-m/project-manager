@@ -78,7 +78,12 @@ function createApp() {
     const status = err.status || 500;
     if (status >= 500) console.error(err);
     const message = status === 403 ? 'Your form session expired or was invalid. Go back, refresh and try again.' : 'Something went wrong.';
-    res.status(status).render('error', { title: 'Error', status, message });
+    // The error may arrive after another response has started (e.g. the session store failing
+    // while saving). Sending twice would crash the process, so only send if nothing has gone yet.
+    if (res.headersSent) return;
+    res.status(status).render('error', { title: 'Error', status, message }, (renderError, html) => {
+      if (!res.headersSent) res.send(renderError ? message : html);
+    });
   });
 
   return app;

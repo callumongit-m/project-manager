@@ -17,7 +17,12 @@ module.exports = {
   allowedOrigin: process.env.ALLOWED_ORIGIN || null,
   bcryptCost: process.env.NODE_ENV === 'test' ? 4 : 12, // low cost only to keep tests fast
   db: dbUrl
-    ? { uri: dbUrl }
+    ? {
+        uri: dbUrl,
+        // MySQL 8 password exchange without TLS needs the server's public key. Enable only when the
+        // database is reached over an already-encrypted private network (Railway's internal network).
+        allowPublicKeyRetrieval: process.env.DB_ALLOW_KEY_RETRIEVAL === 'true',
+      }
     : {
         host: process.env.DB_HOST || '127.0.0.1',
         port: Number(process.env.DB_PORT) || 3306,

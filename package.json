@@ -4,7 +4,7 @@
   "description": "DO1IAD coursework: database-driven project management site",
   "main": "src/server.js",
   "scripts": {
-    "start": "node src/server.js",
+    "start": "node src/db/init.js && node src/db/seed.js --if-empty && node src/server.js",
     "dev": "node --watch src/server.js",
     "db:init": "node src/db/init.js",
     "db:seed": "node src/db/seed.js",

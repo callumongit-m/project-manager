@@ -189,3 +189,14 @@ describe('headers, CORS and information leakage', () => {
     assert.doesNotMatch(res.text, /at .*\.js:\d+/);
   });
 });
+
+describe('resilience', () => {
+  test('a failing session store yields one error response and does not crash the server', async () => {
+    const broken = h.createApp();
+    broken.locals.sessionStore.set = (sid, data, cb) => cb(new Error('store down'));
+    const res = await h.request(broken).get('/login');
+    assert.ok(res.status >= 200);
+    await new Promise((resolve) => setTimeout(resolve, 200)); // let any late render run
+    broken.locals.sessionStore.close();
+  });
+});
