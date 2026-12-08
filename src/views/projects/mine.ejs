@@ -1,0 +1,30 @@
+<%- include('../partials/header') %>
+<h1 class="sr-only">My projects</h1>
+<p><a class="btn" href="/projects/new">Add a new project</a></p>
+<% if (rows.length === 0) { %>
+  <div class="empty">You have no projects yet. <a href="/projects/new">Add your first project</a>.</div>
+<% } else { %>
+  <div class="table-wrap">
+    <table class="data">
+      <thead><tr><th>Title</th><th>Start date</th><th>End date</th><th>Phase</th><th>Actions</th></tr></thead>
+      <tbody>
+        <% rows.forEach((p) => { %>
+          <tr>
+            <td><a href="/projects/<%= p.pid %>"><%= p.title %></a></td>
+            <td><%= formatDate(p.start_date) %></td>
+            <td><%= formatDate(p.end_date) %></td>
+            <td><%- include('../partials/phase', { phase: p.phase }) %></td>
+            <td class="row-actions">
+              <a class="btn btn-small btn-ghost" href="/projects/<%= p.pid %>/edit">Edit</a>
+              <form class="inline" method="post" action="/projects/<%= p.pid %>/delete" data-confirm="Delete this project permanently?">
+                <input type="hidden" name="_csrf" value="<%= csrfToken() %>">
+                <button class="btn btn-small btn-danger" type="submit">Delete</button>
+              </form>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+<% } %>
+<%- include('../partials/footer') %>

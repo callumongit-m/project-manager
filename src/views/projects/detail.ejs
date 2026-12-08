@@ -1,0 +1,21 @@
+<%- include('../partials/header') %>
+<p><a href="/">&larr; Back to all projects</a></p>
+<h1><%= project.title %></h1>
+<table class="kv">
+  <tr><th>Start date</th><td><%= formatDate(project.start_date) %></td></tr>
+  <tr><th>End date</th><td><%= formatDate(project.end_date) %></td></tr>
+  <tr><th>Phase</th><td><%- include('../partials/phase', { phase: project.phase }) %></td></tr>
+  <tr><th>Owner email</th><td><a href="mailto:<%= project.owner_email %>"><%= project.owner_email %></a></td></tr>
+</table>
+<h2>Description</h2>
+  <p><%= project.short_description %></p>
+  <% if (isOwner) { %>
+    <div class="actions">
+      <a class="btn" href="/projects/<%= project.pid %>/edit">Edit this project</a>
+      <form class="inline" method="post" action="/projects/<%= project.pid %>/delete" data-confirm="Delete this project permanently?">
+        <input type="hidden" name="_csrf" value="<%= csrfToken() %>">
+        <button class="btn btn-danger" type="submit">Delete this project</button>
+      </form>
+    </div>
+  <% } %>
+<%- include('../partials/footer') %>

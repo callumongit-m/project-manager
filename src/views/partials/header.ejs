@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title %> - Project Manager</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="/js/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">Project Manager</a>
+      <nav class="nav" aria-label="Main">
+        <a href="/">All projects</a>
+        <% if (locals.currentUser) { %>
+          <a href="/my-projects">My projects</a>
+          <a href="/projects/new">Add project</a>
+          <form class="inline" method="post" action="/logout">
+            <input type="hidden" name="_csrf" value="<%= csrfToken() %>">
+            <button class="link-button" type="submit">Log out (<%= currentUser.username %>)</button>
+          </form>
+        <% } else { %>
+          <a href="/login">Log in</a>
+        <% } %>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="container">
+    <% if (locals.flash) { %><div class="alert alert-success" role="status"><%= flash %></div><% } %>

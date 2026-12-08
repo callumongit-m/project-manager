@@ -1,0 +1,51 @@
+<%- include('../partials/header') %>
+<h1 class="sr-only">All projects</h1>
+<form class="search panel" method="get" action="/" role="search" data-validate="search">
+  <div class="field grow">
+    <label for="q">Search by title or start date</label>
+    <input id="q" name="q" type="text" maxlength="100" placeholder="e.g. website, or 2025-03-01" value="<%= filters.q %>">
+  </div>
+  <div class="field">
+    <label for="from">Starts from</label>
+    <input id="from" name="from" type="date" value="<%= filters.from %>">
+  </div>
+  <div class="field">
+    <label for="to">Starts until</label>
+    <input id="to" name="to" type="date" value="<%= filters.to %>">
+  </div>
+  <div class="field">
+    <label for="phase">Phase</label>
+    <select id="phase" name="phase">
+      <option value="">Any phase</option>
+      <% ['design','development','testing','deployment','complete'].forEach((ph) => { %>
+        <option value="<%= ph %>" <%= filters.phase === ph ? 'selected' : '' %>><%= ph %></option>
+      <% }) %>
+    </select>
+  </div>
+  <div class="field actions">
+    <button class="btn" type="submit">Search projects</button>
+    <a class="btn btn-ghost" href="/">Clear search</a>
+  </div>
+</form>
+
+<p class="muted"><%= result.total %> project<%= result.total === 1 ? '' : 's' %> found</p>
+<% if (result.rows.length === 0) { %>
+  <div class="empty">No projects match your search.</div>
+<% } else { %>
+  <table class="data stack">
+    <thead><tr><th>Title</th><th>Start date</th><th>Description</th><th>Phase</th></tr></thead>
+    <tbody>
+      <% result.rows.forEach((p) => { %><%- include('../partials/card', { p }) %><% }) %>
+    </tbody>
+  </table>
+<% } %>
+
+<% if (result.pages > 1) {
+     const qs = (n) => { const u = new URLSearchParams(); ['q','from','to','phase'].forEach((k) => { if (filters[k]) u.set(k, filters[k]); }); u.set('page', n); return '/?' + u.toString(); }; %>
+  <nav class="pagination" aria-label="Pages">
+    <% if (filters.page > 1) { %><a class="btn btn-ghost" href="<%= qs(filters.page - 1) %>">Previous page</a><% } %>
+    <span>Page <%= Math.min(filters.page, result.pages) %> of <%= result.pages %></span>
+    <% if (filters.page < result.pages) { %><a class="btn btn-ghost" href="<%= qs(filters.page + 1) %>">Next page</a><% } %>
+  </nav>
+<% } %>
+<%- include('../partials/footer') %>

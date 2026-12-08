@@ -1,0 +1,41 @@
+<%- include('../partials/header') %>
+<h1 class="sr-only"><%= heading %></h1>
+<form class="panel form" method="post" action="<%= action %>" novalidate data-validate="project">
+  <input type="hidden" name="_csrf" value="<%= csrfToken() %>">
+  <div class="field">
+    <label for="title">Title</label>
+    <input id="title" name="title" type="text" required minlength="3" maxlength="100" value="<%= values.title || '' %>">
+    <p class="error" data-error-for="title"><%= errors.title || '' %></p>
+  </div>
+  <div class="row">
+    <div class="field">
+      <label for="start_date">Start date</label>
+      <input id="start_date" name="start_date" type="date" required value="<%= values.start_date || '' %>">
+      <p class="error" data-error-for="start_date"><%= errors.start_date || '' %></p>
+    </div>
+    <div class="field">
+      <label for="end_date">End date</label>
+      <input id="end_date" name="end_date" type="date" required value="<%= values.end_date || '' %>">
+      <p class="error" data-error-for="end_date"><%= errors.end_date || '' %></p>
+    </div>
+  </div>
+  <div class="field">
+    <label for="phase">Phase</label>
+    <select id="phase" name="phase" required>
+      <% PHASES.forEach((ph) => { %>
+        <option value="<%= ph %>" <%= values.phase === ph ? 'selected' : '' %>><%= ph %></option>
+      <% }) %>
+    </select>
+    <p class="error" data-error-for="phase"><%= errors.phase || '' %></p>
+  </div>
+  <div class="field">
+    <label for="short_description">Short description</label>
+    <textarea id="short_description" name="short_description" rows="4" required minlength="10" maxlength="500"><%= values.short_description || '' %></textarea>
+    <p class="error" data-error-for="short_description"><%= errors.short_description || '' %></p>
+  </div>
+  <div class="actions">
+    <button class="btn" type="submit">Save project</button>
+    <a class="btn btn-ghost" href="/my-projects">Cancel</a>
+  </div>
+</form>
+<%- include('../partials/footer') %>

@@ -1,0 +1,6 @@
+<tr>
+  <td data-label="Title"><a href="/projects/<%= p.pid %>"><%= p.title %></a></td>
+  <td data-label="Start date"><%= formatDate(p.start_date) %></td>
+  <td data-label="Description"><%= p.short_description %></td>
+  <td data-label="Phase"><%- include('phase', { phase: p.phase }) %></td>
+</tr>
